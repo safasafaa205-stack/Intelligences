@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقياس الإشراق الإبداعي - صفاء & أروى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --royal-gold: #D4AF37;
+            --cool-pink: #F8C8DC;
+            --sky-blue: #87CEEB;
+            --royal-burgundy: #800020;
+            --mystical-light: rgba(255, 250, 220, 0.6);
+        }
+
+        /* الخلفية: إضاءة خيالية مفعمة بالحياة */
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0; min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow-x: hidden;
+            
+            /* تأثير الإضاءة الخيالية: تدرج لوني يحاكي ضوء الفجر الساحر */
+            background: linear-gradient(135deg, #fffcf0 0%, #fff 50%, #f0f8ff 100%);
+            position: relative;
+        }
+
+        /* إضافة تأثير "أشعة الشمس الساحرة" التفاعلية */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at center, var(--mystical-light) 0%, transparent 70%);
+            animation: lightPulse 20s infinite linear;
+            z-index: 1;
+        }
+
+        /* إضافة تأثير "ذرات الغبار المضيئة" (Dust Motes) */
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, #fff 1px, transparent 1px),
+                radial-gradient(circle at 70% 60%, #fff 1.5px, transparent 1px),
+                radial-gradient(circle at 40% 80%, #fff 1px, transparent 1px);
+            background-size: 100px 100px, 150px 150px, 200px 200px;
+            animation: dustFloat 15s infinite linear;
+            opacity: 0.8;
+            z-index: 2;
+        }
+
+        @keyframes lightPulse {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translate(-10%, -10%) rotate(180deg); opacity: 0.9; }
+            100% { transform: translate(0, 0) rotate(360deg); opacity: 0.6; }
+        }
+
+        @keyframes dustFloat {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        .container {
+            width: 92%; max-width: 880px;
+            background: linear-gradient(135deg, var(--cool-pink) 0%, var(--sky-blue) 100%);
+            border: 6px double var(--royal-gold);
+            border-radius: 45px; padding: 45px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.15);
+            text-align: center; position: relative; z-index: 10; /* فوق تأثير الإضاءة */
+            transition: 0.5s;
+        }
+
+        h1 { font-family: 'Amiri', serif; color: var(--royal-burgundy); font-size: 2.4rem; }
+        .badge { background: var(--royal-gold); color: white; padding: 10px 30px; border-radius: 50px; font-weight: bold; margin-bottom: 20px; display: inline-block; }
+
+        textarea {
+            width: 100%; min-height: 160px; border-radius: 25px; border: 2px solid var(--sky-blue);
+            background: rgba(255,255,255,0.85); padding: 18px; font-size: 1.15rem; outline: none;
+        }
+
+        .btn {
+            background: var(--royal-burgundy); color: var(--royal-gold);
+            padding: 16px 40px; border-radius: 60px; cursor: pointer; border: none; font-weight: bold; font-size: 1.1rem; transition: 0.3s; margin: 5px;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        /* سجل البيانات */
+        #data-log {
+            margin-top: 30px; background: #fff; border-radius: 20px; padding: 25px;
+            text-align: right; display: none; border: 3px solid var(--royal-gold);
+        }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #eee; padding: 12px; text-align: center; font-size: 0.9rem; }
+        th { background: var(--cool-pink); color: var(--royal-burgundy); }
+
+        #award-screen { display: none; background: #fff; padding: 50px; border: 12px double var(--royal-gold); border-radius: 30px; }
+
+        @media print {
+            .btn, #start-screen, #quiz-screen, body::before, body::after { display: none !important; }
+            #data-log { display: block !important; border: none; }
+            body { background: white !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-content">
+    <div id="start-screen">
+        <h1>سيمفونية الإبداع المتكامل</h1>
+        <p style="color: var(--royal-burgundy); font-weight: bold;">أخصائيات الموهبة والإبداع: صفاء المصري & أروى نصار</p>
+        <div style="margin: 25px 0;">
+            <input type="text" id="s-name" style="width: 75%; padding: 15px; border-radius: 12px; border: 1px solid #ddd;" placeholder="اسم الطالب الرباعي"><br><br>
+            <input type="text" id="s-class" style="width: 75%; padding: 15px; border-radius: 12px; border: 1px solid #ddd;" placeholder="الصف والشعبة">
+        </div>
+        <button class="btn" onclick="start()">بدء الاختبار</button>
+        <button class="btn" style="background:#666;" onclick="toggleLog()">السجل الإداري</button>
+    </div>
+
+    <div id="quiz-screen" style="display: none;">
+        <div id="type-badge" class="badge"></div>
+        <h3 id="prob-display"></h3>
+        <p id="task-display" style="color: #333; font-weight: bold;"></p>
+        <textarea id="ans-input" placeholder="اكتب إجابتك المبدعة هنا (30 حرفاً كحد أدنى)..."></textarea>
+        <p id="error-hint" style="color: #d9534f; font-weight: bold; display: none;">فضلاً، تعمق في الإجابة أكثر!</p>
+        <button class="btn" onclick="processNext()">التحدي القادم</button>
+    </div>
+
+    <div id="award-screen">
+        <h2 style="color: var(--royal-burgundy);">مبارك التميز!</h2>
+        <div id="prize-tag" style="font-size: 1.8rem; color: var(--royal-gold); margin: 20px 0; font-weight: bold;"></div>
+        <div id="advice-tag" style="background: #fdfdfd; padding: 20px; border-right: 8px solid var(--sky-blue); font-style: italic; border-radius: 10px;"></div>
+        <p>المبدع/ة: <span id="final-n" style="border-bottom: 2px solid var(--royal-gold);"></span></p>
+        <button class="btn" onclick="location.reload()">طالب جديد</button>
+        <button class="btn" style="background:#555;" onclick="toggleLog()">عرض السجل</button>
+    </div>
+
+    <div id="data-log">
+        <h3 style="text-align: center; color: var(--royal-burgundy);">سجل استجابات الطلاب الموثق</h3>
+        <table id="print-table">
+            <thead>
+                <tr>
+                    <th>الطالب</th>
+                    <th>الصف</th>
+                    <th>نوع الذكاء</th>
+                    <th>الإجابة</th>
+                </tr>
+            </thead>
+            <tbody id="log-body"></tbody>
+        </table>
+        <button class="btn" onclick="window.print()">طباعة السجل النهائي</button>
+        <button class="btn" style="background:#800020; color:#fff;" onclick="toggleLog()">إغلاق السجل</button>
+    </div>
+</div>
+
+<script>
+    const dataset = [
+        { type: "الذكاء اللغوي", prob: "مجتمع يتجاهل كارثة بيئية.", task: "اكتب 3 عناوين صحفية ساخرة تجذب انتباه الناس فوراً للمشكلة." },
+        { type: "الذكاء المنطقي", prob: "ميزانية مشروعك قُسمت للنصف.", task: "اقترح نظام 'مقايضة' بدلاً من المال لضمان استمرار المشروع بنفس الجودة." },
+        { type: "الذكاء البصري", prob: "مساحة عمل ضيقة جداً.", task: "تخيل أنك مهندس؛ كيف تستغل سقف الغرفة لتوفير مكان للاسترخاء؟" },
+        { type: "الذكاء الحركي", prob: "شرح مفهوم 'الذكاء الاصطناعي' للصم والبكم.", task: "صِف 3 حركات جسدية تعبر عن فكرة 'التعلم الآلي'." },
+        { type: "الذكاء الموسيقي", prob: "فريق عمل محبط تماماً.", task: "ابتكر إيقاعاً باستخدام أدوات المكتب فقط لتحفيز النشاط (صفه بالكلمات)." },
+        { type: "الذكاء الاجتماعي", prob: "خلاف حاد بين عضوين في فريقك.", task: "ابتكر 'مهمة وهمية' تجبرهما على الاندماج والتعاون دون أن يكتشفا خطتك." },
+        { type: "الذكاء الذاتي", prob: "فشل مشروع كنت تحبه.", task: "اكتب 'رسالة اعتذار' من نفسك الحالية لنفسك المستقبلية تشرح فيها دروس الفشل." },
+        { type: "الذكاء الطبيعي", prob: "مبنى خرساني كئيب ومعزول.", task: "كيف توظف 'دورة حياة النبات' داخل المكاتب لتحسين نفسية الموظفين؟" },
+        { type: "الذكاء الوجودي", prob: "سؤال طفل صغير: 'لماذا نحن هنا؟'.", task: "أجب بـ 3 طرق مختلفة (فلسفية، علمية، خيالية) تتناسب مع عقله." },
+        { type: "الذكاء الرقمي", prob: "انقطاع الإنترنت عن العالم لمدة شهر.", task: "اقترح 3 طرق بديلة لنقل المعلومات الضخمة بين الدول باستخدام وسائل بدائية." },
+        { type: "الذكاء الجمالي", prob: "مدينة مبنية باللون الرمادي فقط.", task: "كيف تعيد تصميم 'رائحة' و 'ملمس' شوارع هذه المدينة لتعويض غياب الألوان؟" },
+        { type: "الذكاء الأخلاقي", prob: "روبوت ذكاء اصطناعي يجب أن يختار بين إنقاذ شخص واحد مهم أو 5 أشخاص عاديين.", task: "ضع قانوناً برمجياً جديداً يحل هذه المعضلة بطريقة غير تقليدية." },
+        { type: "الذكاء العملي", prob: "ضياعك في غابة ومعك (ساعة يد، خيط، ورقة).", task: "ابتكر 3 استخدامات غير مألوفة لهذه الأدوات لإنقاذ حياتك." }
+    ];
+
+    const rewards = ["وسام العبقري الكوني", "درع الابتكار الماسي", "لقب قائد التغيير", "ميدالية التميز"];
+    const tips = ["نصيحة: المبدع يرى الحلول حيث يرى الآخرون العقبات.", "نصيحة: عقلك هو أعظم مختبر في الكون، استمر في التجربة.", "نصيحة: الإبداع يبدأ عندما تتوقف عن تقليد الآخرين."];
+
+    let current = 0;
+    let tempRecords = [];
+
+    function start() {
+        if(document.getElementById('s-name').value.length < 5) return alert("أدخل اسم الطالب رباعياً");
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'block';
+        render();
+    }
+
+    function render() {
+        const q = dataset[current];
+        document.getElementById('type-badge').innerText = q.type;
+        document.getElementById('prob-display').innerText = q.prob;
+        document.getElementById('task-display').innerText = q.task;
+        document.getElementById('ans-input').value = "";
+    }
+
+    function processNext() {
+        const val = document.getElementById('ans-input').value;
+        if(val.length < 30) { document.getElementById('error-hint').style.display = 'block'; return; }
+        
+        tempRecords.push({
+            n: document.getElementById('s-name').value,
+            c: document.getElementById('s-class').value,
+            t: dataset[current].type,
+            a: val
+        });
+
+        current++;
+        if(current < dataset.length) render();
+        else done();
+    }
+
+    function done() {
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('award-screen').style.display = 'block';
+        document.getElementById('final-n').innerText = document.getElementById('s-name').value;
+        document.getElementById('prize-tag').innerText = "جائزتك: " + rewards[Math.floor(Math.random()*rewards.length)];
+        document.getElementById('advice-tag').innerText = tips[Math.floor(Math.random()*tips.length)];
+        
+        const b = document.getElementById('log-body');
+        tempRecords.forEach(r => {
+            b.innerHTML += `<tr><td>${r.n}</td><td>${r.c}</td><td>${r.t}</td><td>${r.a}</td></tr>`;
+        });
+        tempRecords = [];
+    }
+
+    function toggleLog() {
+        const l = document.getElementById('data-log');
+        l.style.display = (l.style.display === 'none' || l.style.display === '') ? 'block' : 'none';
+    }
+</script>
+
+</body>
+</html>
